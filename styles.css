@@ -3,6 +3,43 @@
    ========================================================= */
 
 :root {
+  /* Dark is the default theme; light is opt-in via the toggle. */
+  --bg: #0d0f12;
+  --bg-2: #181b20;
+  --bg-tint: #111418;
+  --surface: #15181d;
+  --surface-2: #1a1e24;
+  --ink: #eceef1;
+  --ink-2: #cdd1d8;
+  --muted: #9aa1aa;
+  --faint: #737a84;
+  --line: #262a31;
+  --line-2: #343a43;
+  --accent: #7ea4ff;
+  --accent-ink: #a5c0ff;
+  --accent-soft: rgba(126, 164, 255, 0.13);
+  --warm: #ff8d5f;
+  --warm-soft: rgba(255, 141, 95, 0.14);
+  --good: #3ccf8e;
+  --plot-paper: #e4e4e1;
+  --plot-dim: 0.9;
+  --contact-bg: #161c27;
+  --contact-fg: #eceef1;
+  --contact-line: #2a3240;
+  --grid-dot: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --maxw: 1160px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
   --bg: #f5f4ef;
   --bg-2: #ecebe4;
   --bg-tint: #efeee8;
@@ -21,71 +58,15 @@
   --warm-soft: #fbe6dc;
   --good: #1a8f5a;
   --plot-paper: #ffffff;
+  --plot-dim: 1;
+  --contact-bg: #14161a;
+  --contact-fg: #f5f4ef;
+  --contact-line: #33363c;
   --grid-dot: rgba(20, 22, 26, 0.1);
   --grid-line: rgba(20, 22, 26, 0.055);
   --shadow-sm: 0 1px 2px rgba(20, 22, 26, 0.05);
   --shadow-md: 0 24px 48px -24px rgba(20, 22, 26, 0.22);
-  --radius: 14px;
-  --radius-lg: 20px;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --maxw: 1160px;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d0f12;
-    --bg-2: #181b20;
-    --bg-tint: #111418;
-    --surface: #15181d;
-    --surface-2: #1a1e24;
-    --ink: #eceef1;
-    --ink-2: #cdd1d8;
-    --muted: #9aa1aa;
-    --faint: #737a84;
-    --line: #262a31;
-    --line-2: #343a43;
-    --accent: #7ea4ff;
-    --accent-ink: #a5c0ff;
-    --accent-soft: rgba(126, 164, 255, 0.13);
-    --warm: #ff8d5f;
-    --warm-soft: rgba(255, 141, 95, 0.14);
-    --good: #3ccf8e;
-    --plot-paper: #f1f1ee;
-    --grid-dot: rgba(255, 255, 255, 0.08);
-    --grid-line: rgba(255, 255, 255, 0.045);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0d0f12;
-  --bg-2: #181b20;
-  --bg-tint: #111418;
-  --surface: #15181d;
-  --surface-2: #1a1e24;
-  --ink: #eceef1;
-  --ink-2: #cdd1d8;
-  --muted: #9aa1aa;
-  --faint: #737a84;
-  --line: #262a31;
-  --line-2: #343a43;
-  --accent: #7ea4ff;
-  --accent-ink: #a5c0ff;
-  --accent-soft: rgba(126, 164, 255, 0.13);
-  --warm: #ff8d5f;
-  --warm-soft: rgba(255, 141, 95, 0.14);
-  --good: #3ccf8e;
-  --plot-paper: #f1f1ee;
-  --grid-dot: rgba(255, 255, 255, 0.08);
-  --grid-line: rgba(255, 255, 255, 0.045);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-  color-scheme: dark;
 }
 
 /* ---------- base ---------- */
@@ -299,25 +280,16 @@ h4 {
   border-color: var(--line-2);
 }
 
-.theme-btn .sun {
+.theme-btn .moon {
   display: none;
 }
 
-:root[data-theme="dark"] .theme-btn .sun {
+:root[data-theme="light"] .theme-btn .moon {
   display: block;
 }
 
-:root[data-theme="dark"] .theme-btn .moon {
+:root[data-theme="light"] .theme-btn .sun {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-btn .sun {
-    display: block;
-  }
-  :root:not([data-theme="light"]) .theme-btn .moon {
-    display: none;
-  }
 }
 
 .menu-btn {
@@ -924,6 +896,98 @@ h2 {
   }
 }
 
+/* publication card */
+
+.pub {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px 28px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--warm) 40%, var(--line));
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--warm-soft), var(--surface) 55%);
+}
+
+.pub-mark {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.pub-mark span {
+  color: var(--warm);
+  font: 700 28px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.pub-mark small {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 500 10.5px/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pub .meta {
+  color: var(--warm);
+}
+
+.pub-title {
+  margin: 6px 0 8px;
+  font: 700 clamp(21px, 2.4vw, 28px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.pub-authors {
+  margin: 0 0 4px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+
+.pub-authors b {
+  color: var(--ink);
+}
+
+.pub-venue {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .pub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-mark {
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 10px;
+    justify-self: start;
+  }
+
+  .pub-mark small {
+    margin: 0;
+  }
+
+  .pub-cta {
+    justify-self: start;
+  }
+}
+
 /* ---------- feature (research article) ---------- */
 
 .feature {
@@ -1139,6 +1203,12 @@ h2 {
   width: 100%;
 }
 
+/* Plots are white PNGs; soften them a little on the dark theme. */
+.fig--plot img,
+.fig--contain img {
+  filter: brightness(var(--plot-dim));
+}
+
 .fig--plot .fig-media {
   display: flex;
   flex: 1 1 auto;
@@ -1161,7 +1231,7 @@ h2 {
 }
 
 .fig--contain .fig-media {
-  background: #ffffff;
+  background: var(--plot-paper);
 }
 
 .fig--contain .fig-media img {
@@ -1965,22 +2035,23 @@ pre {
   align-items: center;
   padding: clamp(28px, 5vw, 60px);
   border-radius: var(--radius-lg);
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--contact-bg);
+  border: 1px solid var(--contact-line);
+  color: var(--contact-fg);
 }
 
 .contact h2 {
-  color: var(--bg);
+  color: var(--contact-fg);
 }
 
 .contact p {
   margin: 0;
-  color: color-mix(in srgb, var(--bg) 72%, var(--ink));
+  color: color-mix(in srgb, var(--contact-fg) 72%, var(--contact-bg));
   font-size: 18px;
 }
 
 .eyebrow--inv {
-  color: color-mix(in srgb, var(--bg) 60%, var(--ink));
+  color: color-mix(in srgb, var(--contact-fg) 60%, var(--contact-bg));
 }
 
 .contact-list {
@@ -1990,7 +2061,7 @@ pre {
 }
 
 .contact-list li + li {
-  border-top: 1px solid color-mix(in srgb, var(--bg) 16%, var(--ink));
+  border-top: 1px solid var(--contact-line);
 }
 
 .contact-list a {
@@ -1999,23 +2070,23 @@ pre {
   align-items: center;
   gap: 12px;
   padding: 14px 0;
-  color: var(--bg);
+  color: var(--contact-fg);
   text-decoration: none;
 }
 
 .contact-list a::after {
   content: "\2197";
-  color: color-mix(in srgb, var(--bg) 55%, var(--ink));
+  color: color-mix(in srgb, var(--contact-fg) 55%, var(--contact-bg));
   transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .contact-list a:hover::after {
-  color: var(--bg);
+  color: var(--contact-fg);
   transform: translate(2px, -2px);
 }
 
 .contact-list span {
-  color: color-mix(in srgb, var(--bg) 55%, var(--ink));
+  color: color-mix(in srgb, var(--contact-fg) 55%, var(--contact-bg));
   font: 500 11.5px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;

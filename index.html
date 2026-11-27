@@ -6,15 +6,14 @@
     <title>Ujjawal Prasad · Aerial Robotics &amp; Control</title>
     <meta
       name="description"
-      content="Ujjawal Prasad: aerial robotics and control at IIT Kharagpur (ARK Lab). Morphing quadrotors, NMPC, LQR and model reference adaptive control, multi-robot SLAM, and drones built from scratch."
+      content="Ujjawal Prasad: aerial robotics and control at IIT Kharagpur. Model reference adaptive control for a morphing drone (AIAA SciTech Forum 2027), NMPC and LQR, multi-robot SLAM, and drones built from scratch."
     />
-    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d0f12" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ujjawal Prasad · Aerial Robotics & Control" />
     <meta
       property="og:description"
-      content="Controllers for a quadrotor that changes shape mid-flight: NMPC, LQR and model reference adaptive control, plus SLAM and drones built from scratch."
+      content="Controllers for a drone that changes shape mid-flight, including model reference adaptive control accepted at AIAA SciTech Forum 2027, plus SLAM and drones built from scratch."
     />
     <meta property="og:url" content="https://ujjawal-prasad.github.io/Personal_web/" />
     <meta property="og:image" content="https://ujjawal-prasad.github.io/Personal_web/assets/btp/hardware-assembly-02.jpeg" />
@@ -76,8 +75,8 @@
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <a class="news" href="#mrac">
-              <span class="news-tag">New</span>
-              <span>Adaptive control for a morphing quadrotor</span>
+              <span class="news-tag">Accepted</span>
+              <span>MRAC paper at AIAA SciTech Forum 2027</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
             <h1>Ujjawal Prasad</h1>
@@ -97,7 +96,7 @@
               <li><a href="https://www.youtube.com/@flow2997" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">&nearr;</span></a></li>
             </ul>
             <dl class="hero-facts">
-              <div><dt>Lab</dt><dd>ARK Lab, IIT Kharagpur</dd></div>
+              <div><dt>Paper</dt><dd>AIAA SciTech Forum 2027</dd></div>
               <div><dt>BTP</dt><dd>Adaptive-morphology quadrotor</dd></div>
               <div><dt>Internship</dt><dd>IISc Bengaluru, Swarm&#8209;SLAM</dd></div>
             </dl>
@@ -105,7 +104,7 @@
 
           <figure class="scope" aria-labelledby="scope-caption">
             <div class="scope-head mono">
-              <span class="live">BTP vehicle · top view</span>
+              <span class="live">Morphing drone · top view</span>
               <span id="morph-name">X · reference</span>
             </div>
             <div class="scope-canvas">
@@ -168,8 +167,8 @@
               <button class="pill" type="button" data-config="A" aria-pressed="false">Asym</button>
             </div>
             <figcaption id="scope-caption" class="scope-caption">
-              Geometry and inertia come from my simulation model. Dashed: the X
-              reference shape. <span class="cog-key">+</span> centre of gravity.
+              Geometry and inertia from the simulation model in my MRAC
+              research. Dashed: the X reference shape. <span class="cog-key">+</span> centre of gravity.
             </figcaption>
           </figure>
         </div>
@@ -182,26 +181,30 @@
             <p class="eyebrow">01 · About</p>
             <h2>Control systems meet perception, on things that fly</h2>
             <p>
-              I am an undergraduate at IIT Kharagpur and an active member of
-              Aerial Robotics Kharagpur (ARK Lab). My research interest sits at
-              the intersection of control systems and perception for aerial
+              I am an undergraduate at IIT Kharagpur. My research interest sits
+              at the intersection of control systems and perception for aerial
               vehicles: autonomy, reliability, SLAM pipelines, flight-controller
               modification, and field testing on both drones and ground rovers.
+              I was previously a member of Aerial Robotics Kharagpur (ARK Lab).
             </p>
             <p>
-              For my BTP, under Prof. Agnha Mukherjee and Prof. Prabhat Kumar
-              Mishra, I am building a quadrotor whose arms reconfigure during
-              flight, taking it from CAD and Gazebo models to the controllers
-              and the hardware. In December 2025 I interned at IISc Bengaluru
-              under Prof. Shishir N. Y., getting a decentralized Swarm-SLAM
-              pipeline to close loops between robots in simulation. Before all
-              of that, I learned by building, and crashing, my own drones.
+              My current research, with Prof. Prabhat Kumar Mishra and Prof.
+              Aghna Mukherjee, is model reference adaptive control for a
+              morphing drone. The paper has been accepted at the AIAA SciTech
+              Forum 2027, and I will present it in Orlando in January. For my
+              BTP, I built a quadrotor whose arms reconfigure, from CAD and
+              Gazebo models to PID control and the hardware. In December 2025 I
+              interned at IISc Bengaluru under Prof. Shishir N. Y., getting a
+              decentralized Swarm-SLAM pipeline to close loops between robots in
+              simulation. Before all of that, I learned by building, and
+              crashing, my own drones.
             </p>
           </div>
           <dl class="fact-card reveal">
             <div><dt>Based at</dt><dd>IIT Kharagpur, India</dd></div>
             <div><dt>Focus</dt><dd>Nonlinear, optimal and adaptive control · SLAM</dd></div>
-            <div><dt>Current work</dt><dd>MRAC for an asymmetric morphing quadrotor</dd></div>
+            <div><dt>Upcoming</dt><dd>Presenting at AIAA SciTech Forum 2027, Orlando · Jan 2027</dd></div>
+            <div><dt>Previously</dt><dd>Aerial Robotics Kharagpur (ARK Lab) · IISc Bengaluru internship</dd></div>
             <div><dt>Toolchain</dt><dd>ROS 2 · Gazebo · PX4 · CasADi · Python</dd></div>
             <div><dt>Outside the lab</dt><dd>Olympic weightlifting</dd></div>
           </dl>
@@ -213,15 +216,37 @@
         <div class="wrap">
           <header class="section-head reveal">
             <p class="eyebrow">02 · Research</p>
-            <h2>Controlling a quadrotor that changes shape</h2>
+            <h2>Controlling a drone that changes shape</h2>
             <p>
-              Every time my BTP vehicle moves its arms, its inertia, its centre
+              Every time a morphing drone moves its arms, its inertia, its centre
               of gravity and the way each rotor's thrust becomes torque all
-              change. These experiments are how I learned to handle that, from a
-              textbook NMPC on a rigid drone to an adaptive controller that learns
-              the morphing online.
+              change. My adaptive controller for this problem has been accepted
+              at the AIAA SciTech Forum 2027. The experiments below are how I got
+              there, from a textbook NMPC on a rigid drone to a controller that
+              learns the morphing online.
             </p>
           </header>
+
+          <div class="pub reveal">
+            <div class="pub-mark" aria-hidden="true">
+              <span>AIAA</span>
+              <small>SciTech 2027</small>
+            </div>
+            <div class="pub-body">
+              <p class="meta">Accepted · Technical paper · I am the presenting author</p>
+              <h3 class="pub-title">Model reference adaptive control for a morphing drone</h3>
+              <p class="pub-authors">
+                <b>Ujjawal Prasad</b>, Maitreyee Chakraborty, Krushnashish Pradhan,
+                Prabhat Mishra, Aghna Mukherjee · IIT Kharagpur
+              </p>
+              <p class="pub-venue">
+                AIAA SciTech Forum 2027 · Session AS-03, Morphing Aircraft
+                Systems: Aerodynamics, Structures, and Flight Dynamics III ·
+                Orlando, Florida · 11 January 2027
+              </p>
+            </div>
+            <a class="btn btn-ghost pub-cta" href="#mrac">Read the work <span aria-hidden="true">&darr;</span></a>
+          </div>
 
           <ol class="log reveal" aria-label="Research log">
             <li>
@@ -257,10 +282,10 @@
           <!-- ---------- MRAC ---------- -->
           <article class="feature reveal" id="mrac">
             <div class="feature-top">
-              <span class="badge badge-warm">Latest · Nov 2026</span>
+              <span class="badge badge-warm">AIAA SciTech 2027 · Accepted</span>
               <span class="meta">Experiment 07 · ROS 2 · Gazebo Sim · Python · 250 Hz</span>
             </div>
-            <h3>Model reference adaptive control for an asymmetric morphing quadrotor</h3>
+            <h3>Model reference adaptive control for an asymmetric morphing drone</h3>
             <p class="feature-lead">
               The body-rate controller is designed for <strong>one shape only</strong>,
               the symmetric X. Every other arm configuration, including
@@ -823,15 +848,15 @@
                 <video src="assets/btp/Morphing_assembly_video.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Morphing quadrotor hardware assembly video"></video>
               </div>
               <div class="project-body">
-                <p class="meta">Current BTP · IIT Kharagpur · Prof. Agnha Mukherjee &amp; Prof. Prabhat Kumar Mishra</p>
+                <p class="meta">Current BTP · IIT Kharagpur · Prof. Aghna Mukherjee &amp; Prof. Prabhat Kumar Mishra</p>
                 <h3>Adaptive Morphology for Quadrotor</h3>
                 <dl class="facts">
                   <div><dt>Context</dt><dd>A quadrotor whose arm geometry can change during operation instead of staying fixed for the whole mission.</dd></div>
                   <div><dt>My work</dt><dd>Shaped the concept, built the simulation models, adapted the mixer and control logic, and pushed the work toward a physical prototype.</dd></div>
-                  <div><dt>Status</dt><dd>Stable simulated behaviour across multiple configurations, adaptive control in progress (see <a href="#mrac">Research</a>), and hardware assembly under way.</dd></div>
+                  <div><dt>Status</dt><dd>Stable simulated behaviour across multiple configurations under PID control, and hardware assembly under way.</dd></div>
                 </dl>
                 <ul class="tags" aria-label="Technologies">
-                  <li>CAD</li><li>SDF / URDF</li><li>Gazebo</li><li>PX4 SITL</li><li>Control allocation</li><li>3D printing</li>
+                  <li>CAD</li><li>SDF / URDF</li><li>Gazebo</li><li>PX4 SITL</li><li>PID control</li><li>Control allocation</li><li>3D printing</li>
                 </ul>
               </div>
               <details class="more">

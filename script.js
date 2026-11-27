@@ -7,8 +7,8 @@
 
   /* ---------- theme toggle ---------- */
   const themeBtn = document.querySelector(".theme-btn");
-  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const currentTheme = () => root.getAttribute("data-theme") || (darkQuery.matches ? "dark" : "light");
+  // Dark is the default; only an explicit "light" choice switches it.
+  const currentTheme = () => (root.getAttribute("data-theme") === "light" ? "light" : "dark");
   const syncThemeButton = () => {
     if (!themeBtn) return;
     const isDark = currentTheme() === "dark";
@@ -26,7 +26,6 @@
       syncThemeButton();
     });
     syncThemeButton();
-    if (darkQuery.addEventListener) darkQuery.addEventListener("change", syncThemeButton);
   }
 
   /* ---------- mobile menu ---------- */
@@ -103,7 +102,7 @@
   window.addEventListener("hashchange", revealTarget);
 
   /* ---------- morphing quadrotor ---------- */
-  // Geometry from the BTP simulation model: arm mounts (mm, body frame,
+  // Geometry from the MRAC research simulation model: arm mounts (mm, body frame,
   // x forward / y left), mount yaw at joint angle 0, rotor 160 mm from joint.
   const MOUNT = [
     [100, -100],

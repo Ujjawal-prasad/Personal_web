@@ -181,23 +181,16 @@
             <p class="eyebrow">01 · About</p>
             <h2>Control systems meet perception, on things that fly</h2>
             <p>
-              I am an undergraduate at IIT Kharagpur. My research interest sits
-              at the intersection of control systems and perception for aerial
-              vehicles: autonomy, reliability, SLAM pipelines, flight-controller
-              modification, and field testing on both drones and ground rovers.
-              I was previously a member of Aerial Robotics Kharagpur (ARK Lab).
+              I am an undergraduate at IIT Kharagpur working on control and
+              perception for aerial robots. My adaptive-control work on
+              morphing drones has been accepted at the AIAA SciTech Forum 2027.
             </p>
             <p>
-              My current research, with Prof. Prabhat Kumar Mishra and Prof.
-              Aghna Mukherjee, is model reference adaptive control for a
-              morphing drone. The paper has been accepted at the AIAA SciTech
-              Forum 2027, and I will present it in Orlando in January. For my
-              BTP, I built a quadrotor whose arms reconfigure, from CAD and
-              Gazebo models to PID control and the hardware. In December 2025 I
-              interned at IISc Bengaluru under Prof. Shishir N. Y., getting a
-              decentralized Swarm-SLAM pipeline to close loops between robots in
-              simulation. Before all of that, I learned by building, and
-              crashing, my own drones.
+              I also built a morphing quadrotor for my BTP with Prof. Prabhat
+              Kumar Mishra and Prof. Aghna Mukherjee, worked on Swarm-SLAM at
+              IISc Bengaluru, built a search-and-rescue rover, and learned the
+              basics by building, and crashing, my own drones. I was previously
+              a member of ARK Lab.
             </p>
           </div>
           <dl class="fact-card reveal">
@@ -217,116 +210,41 @@
           <header class="section-head reveal">
             <p class="eyebrow">02 · Research</p>
             <h2>Controlling a drone that changes shape</h2>
-            <p>
-              Every time a morphing drone moves its arms, its inertia, its centre
-              of gravity and the way each rotor's thrust becomes torque all
-              change. My adaptive controller for this problem has been accepted
-              at the AIAA SciTech Forum 2027. The experiments below are how I got
-              there, from a textbook NMPC on a rigid drone to a controller that
-              learns the morphing online.
-            </p>
+            <p>Every time a morphing drone moves its arms, its inertia and centre of gravity change. Equations, plots and results are under “See more details”.</p>
           </header>
 
-          <div class="pub reveal">
-            <div class="pub-mark" aria-hidden="true">
-              <span>AIAA</span>
-              <small>SciTech 2027</small>
-            </div>
-            <div class="pub-body">
-              <p class="meta">Accepted · Technical paper · I am the presenting author</p>
-              <h3 class="pub-title">Model reference adaptive control for a morphing drone</h3>
-              <p class="pub-authors">
-                <b>Ujjawal Prasad</b>, Maitreyee Chakraborty, Krushnashish Pradhan,
-                Prabhat Mishra, Aghna Mukherjee · IIT Kharagpur
-              </p>
-              <p class="pub-venue">
-                AIAA SciTech Forum 2027 · Session AS-03, Morphing Aircraft
-                Systems: Aerodynamics, Structures, and Flight Dynamics III ·
-                Orlando, Florida · 11 January 2027
-              </p>
-            </div>
-            <a class="btn btn-ghost pub-cta" href="#mrac">Read the work <span aria-hidden="true">&darr;</span></a>
-          </div>
-
-          <ol class="log reveal" aria-label="Research log">
-            <li>
-              <a href="#nmpc">
-                <span class="when">Exp 02 · Oct 2026</span>
-                <span class="what">NMPC + PID cascade on a rigid quadrotor</span>
-              </a>
-            </li>
-            <li>
-              <a href="#nmpc-lqr">
-                <span class="when">Exp 03 · Oct 2026</span>
-                <span class="what">LQR rate loop with rotor-torque feedback</span>
-              </a>
-            </li>
-            <li>
-              <a href="#nmpc-morph">
-                <span class="when">Exp 04 · Nov 2026</span>
-                <span class="what">NMPC + LQR moved onto the morphing drone</span>
-              </a>
-            </li>
-            <li>
-              <span class="when">Exp 05–06 · Nov 2026</span>
-              <span class="what">LQR and allocation rescheduled on J(θ)</span>
-            </li>
-            <li class="latest">
-              <a href="#mrac">
-                <span class="when">Exp 07 · Nov 2026 · Latest</span>
-                <span class="what">Full-dynamics MRAC with an X reference model</span>
-              </a>
-            </li>
-          </ol>
-
-          <!-- ---------- MRAC ---------- -->
-          <article class="feature reveal" id="mrac">
-            <div class="feature-top">
-              <span class="badge badge-warm">AIAA SciTech 2027 · Accepted</span>
-              <span class="meta">Experiment 07 · ROS 2 · Gazebo Sim · Python · 250 Hz</span>
-            </div>
-            <h3>Model reference adaptive control for an asymmetric morphing drone</h3>
-            <p class="feature-lead">
-              The body-rate controller is designed for <strong>one shape only</strong>,
+          <div class="projects">
+            <article class="project reveal" id="mrac">
+              <div class="project-media project-media--plot">
+                <img src="assets/mrac/configurations-grid.png" width="1140" height="840" loading="lazy" decoding="async" alt="Top views of the five arm configurations the controller handles: X, H, T, O and an asymmetric pose" />
+              </div>
+              <div class="project-body">
+                <p class="meta meta--warm">AIAA SciTech Forum 2027 · Accepted · Presenting author</p>
+                <h3>Model reference adaptive control for a morphing drone</h3>
+                <p class="summary">The controller is designed for the X shape only and learns every other arm configuration online, so the drone keeps flying like the X while it morphs.</p>
+                <p class="byline"><b>Ujjawal Prasad</b>, Maitreyee Chakraborty, Krushnashish Pradhan, Prabhat Mishra, Aghna Mukherjee<br />Session AS-03 · Orlando, Florida · 11 January 2027</p>
+                <ul class="tags" aria-label="Technologies">
+                  <li>MRAC</li><li>Lyapunov stability</li><li>ROS 2</li><li>Gazebo Sim</li><li>Python</li>
+                </ul>
+              </div>
+              <div class="stats">
+                <div class="stat"><strong>−43%</strong><span>tracking error vs. no adaptation</span></div>
+                <div class="stat"><strong>−28%</strong><span>more, after three morph cycles</span></div>
+                <div class="stat"><strong>−27%</strong><span>body-rate error in Gazebo, asymmetric pose</span></div>
+                <div class="stat"><strong>50 g</strong><span>off-centre payload absorbed</span></div>
+              </div>
+              <details class="more">
+                <summary>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+                </summary>
+                <div class="more-body">
+                  <h4>The idea</h4>
+                  <p>The body-rate controller is designed for <strong>one shape only</strong>,
               the symmetric X. Every other arm configuration, including
               asymmetric ones, is treated as an unknown nonlinear uncertainty
               that a linearly parameterised adaptive term learns online, so the
-              morphing drone keeps behaving like the X reference model.
-            </p>
-
-            <div class="stats">
-              <div class="stat">
-                <strong>−43%</strong>
-                <span>model-following error vs. the same controller without adaptation, over a full X→H→T→O→asym→X morph (0.098 → 0.056 rad/s)</span>
-              </div>
-              <div class="stat">
-                <strong>−28%</strong>
-                <span>further error drop from morph cycle 1 to cycle 3: what it learns in one shape carries over to the next</span>
-              </div>
-              <div class="stat">
-                <strong>−27%</strong>
-                <span>body-rate error in full Gazebo simulation for the asymmetric pose, with 37% lower hover error</span>
-              </div>
-              <div class="stat">
-                <strong>50 g</strong>
-                <span>off-centre payload absorbed completely, with no dedicated payload estimator</span>
-              </div>
-            </div>
-
-            <figure class="fig fig--plot fig-wide">
-              <div class="fig-media">
-                <img src="assets/mrac/configurations.png" width="1764" height="489" loading="lazy" decoding="async"
-                  alt="Top views of the five arm configurations X, H, T, O and asymmetric, with absolute arm yaw angles and inertia of each" />
-              </div>
-              <figcaption>
-                <b>The five shapes the controller has to handle.</b> Roll
-                effectiveness in H is 2.2× that of X, O raises all three axes by
-                about 1.6×, and the asymmetric pose adds products of inertia and a
-                23 mm shift in the centre of gravity.
-              </figcaption>
-            </figure>
-
-            <div class="two-col">
+              morphing drone keeps behaving like the X reference model.</p>
+                  <div class="two-col">
               <div>
                 <h4 class="col-title">What I did</h4>
                 <ul class="ticks">
@@ -347,8 +265,7 @@
                 </ol>
               </div>
             </div>
-
-            <div class="fig-grid">
+                  <div class="fig-grid">
               <figure class="fig fig--plot">
                 <div class="fig-media">
                   <img src="assets/mrac/ablation.png" width="1690" height="527" loading="lazy" decoding="async"
@@ -380,12 +297,6 @@
               </figcaption>
             </figure>
 
-            <details class="more">
-              <summary>
-                <span>Technical deep-dive: formulation, modifications and Gazebo results</span>
-                <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </summary>
-              <div class="more-body">
                 <h4>Signal flow</h4>
                 <div class="flow" aria-label="Control architecture">
                   <div class="node"><b>PX4-style cascade</b><span>position → velocity → attitude · 50 Hz</span></div>
@@ -481,42 +392,40 @@
                   <li>Arm-motion terms (θ̇, θ̈) are not in the regressor yet, and the stability argument with the torque loop as part of the plant is still to be formalised.</li>
                   <li>A stricter “knows only X” test would also use the X geometry in the allocation.</li>
                 </ul>
-              </div>
-            </details>
-          </article>
+                </div>
+              </details>
+            </article>
 
-          <!-- ---------- NMPC ---------- -->
-          <article class="feature reveal" id="nmpc">
-            <div class="feature-top">
-              <span class="badge">Oct – Nov 2026</span>
-              <span class="meta">Experiments 02–04 · CasADi · IPOPT · ROS 2 · Gazebo</span>
-            </div>
-            <h3>Learning NMPC: a cascaded NMPC + rate-control stack, from a rigid drone to a morphing one</h3>
-            <p class="feature-lead">
-              Before tackling morphing, I wanted a controller I understood end to
+            <article class="project reveal" id="nmpc">
+              <div class="project-media">
+                <div class="yt" data-yt="Y1Kh_R7OYn8" data-title="NMPC + PID quadrotor control in Gazebo">
+                  <button type="button" class="yt-btn" aria-label="Play video: NMPC + PID quadrotor control in Gazebo">
+                    <img src="https://i.ytimg.com/vi/Y1Kh_R7OYn8/maxresdefault.jpg" alt="" loading="lazy" decoding="async" />
+                    <span class="yt-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="meta">Experiments 02–04 · Oct – Nov 2026</p>
+                <h3>NMPC + PID cascade control, from a rigid drone to a morphing one</h3>
+                <p class="summary">A nonlinear MPC plans thrust and body rates over a short horizon, and a fast inner loop (first PID, later LQR) turns them into motor speeds. The video shows it flying in Gazebo.</p>
+                <ul class="tags" aria-label="Technologies">
+                  <li>NMPC</li><li>CasADi + IPOPT</li><li>PID</li><li>LQR</li><li>ROS 2</li><li>Gazebo</li>
+                </ul>
+              </div>
+              <details class="more">
+                <summary>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
+                </summary>
+                <div class="more-body">
+                  <h4>The idea</h4>
+                  <p>Before tackling morphing, I wanted a controller I understood end to
               end. I wrote a nonlinear MPC that plans thrust and body rates over
               a short horizon, and a fast inner loop that turns those rates into
               motor speeds. The inner loop started as a PID, became an LQR with
               rotor-torque feedback, and then the whole stack moved onto the
-              morphing drone.
-            </p>
-
-            <div class="video-row">
-              <div class="yt" data-yt="Y1Kh_R7OYn8" data-title="NMPC + PID quadrotor control in Gazebo">
-                <button type="button" class="yt-btn" aria-label="Play video: NMPC + PID quadrotor control in Gazebo">
-                  <img src="https://i.ytimg.com/vi/Y1Kh_R7OYn8/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-                  <span class="yt-icon" aria-hidden="true"></span>
-                </button>
-              </div>
-              <div class="video-side">
-                <p class="meta">Video</p>
-                <h4>NMPC + PID in flight</h4>
-                <p>My NMPC + PID implementation flying the quadrotor in Gazebo.</p>
-                <a class="text-link" href="https://youtu.be/Y1Kh_R7OYn8" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-
-            <div class="flow" aria-label="Cascaded control architecture">
+              morphing drone.</p>
+                  <div class="flow" aria-label="Cascaded control architecture">
               <div class="node"><b>Trajectory</b><span>circle · gates · helix</span></div>
               <div class="link" aria-hidden="true"><small>x<sub>ref</sub></small><i>→</i></div>
               <div class="node hl"><b>NMPC</b><span>15 × 60 ms horizon · IPOPT</span></div>
@@ -527,8 +436,7 @@
               <div class="link" aria-hidden="true"><small>Ω</small><i>→</i></div>
               <div class="node"><b>Gazebo quadrotor</b><span>odometry → NMPC · IMU → rate loop</span></div>
             </div>
-
-            <ol class="steps">
+                  <ol class="steps">
               <li class="step">
                 <div class="step-num"><span>Exp</span>02</div>
                 <div class="step-body">
@@ -674,7 +582,10 @@
                 </div>
               </li>
             </ol>
-          </article>
+                </div>
+              </details>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -684,7 +595,7 @@
           <header class="section-head reveal">
             <p class="eyebrow">03 · Projects</p>
             <h2>Selected robotics projects</h2>
-            <p>The problem, my role and what came out of it. Open any card for the full technical story.</p>
+            <p>A short summary with photos and videos for each. The full story is under “See more details”.</p>
           </header>
 
           <div class="projects">
@@ -696,21 +607,27 @@
               <div class="project-body">
                 <p class="meta">Personal build series</p>
                 <h3>SKYBOT Series (SKYBOT 1 → 3)</h3>
-                <dl class="facts">
-                  <div><dt>Context</dt><dd>My long-running journey of building custom aerial robots from scratch and learning through repeated redesign.</dd></div>
-                  <div><dt>Progression</dt><dd>From a simple Arduino build, through failure analysis and frame redesign, to an autonomy-ready drone with onboard compute and depth sensing.</dd></div>
-                  <div><dt>Outcome</dt><dd>Stable SKYBOT 2 flight, and a continuing move toward payload-capable, autonomy-oriented aerial systems with SKYBOT 3.</dd></div>
-                </dl>
+                <p class="summary">Drones I built from scratch: an Arduino quadrotor that would not fly, the crashes and redesigns that followed, and SKYBOT 2 with a Jetson Orin Nano and RealSense camera onboard.</p>
                 <ul class="tags" aria-label="Technologies">
                   <li>Arduino</li><li>Pixhawk</li><li>PID tuning</li><li>Jetson Orin Nano</li><li>RealSense D435i</li><li>YOLOv8</li>
                 </ul>
               </div>
+              <ul class="strip" aria-label="Photos and videos">
+                <li><button class="thumb" type="button" data-img="assets/robot-018.jpg" data-caption="SKYBOT 1, my first custom build"><img src="assets/robot-018.jpg" width="1440" height="1080" loading="lazy" decoding="async" alt="SKYBOT 1, my first custom build" /><span class="thumb-cap">SKYBOT 1</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/robot-020.jpg" data-caption="SKYBOT 2, the redesign that flew stably"><img src="assets/robot-020.jpg" width="1080" height="1332" loading="lazy" decoding="async" alt="SKYBOT 2, the redesign that flew stably" /><span class="thumb-cap">SKYBOT 2</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/robot-023.jpg" data-caption="SKYBOT 3, a payload build in progress"><img src="assets/robot-023.jpg" width="1080" height="604" loading="lazy" decoding="async" alt="SKYBOT 3, a payload build in progress" /><span class="thumb-cap">SKYBOT 3</span></button></li>
+                <li><button class="thumb thumb--video" type="button" data-yt="UwUnhTRzp0s" data-caption="YOLOv8 segmentation on the Jetson Orin Nano onboard SKYBOT 2"><img src="https://i.ytimg.com/vi/UwUnhTRzp0s/mqdefault.jpg" width="320" height="180" loading="lazy" decoding="async" alt="" /><span class="thumb-play" aria-hidden="true"></span><span class="thumb-cap">YOLOv8 on Jetson</span><span class="sr-only">Play video: YOLOv8 segmentation on the Jetson Orin Nano onboard SKYBOT 2</span></button></li>
+              </ul>
               <details class="more">
                 <summary>
-                  <span>Read the full SKYBOT story</span>
-                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
                 </summary>
                 <div class="more-body">
+                  <dl class="facts facts--compact">
+                  <div><dt>Context</dt><dd>My long-running journey of building custom aerial robots from scratch and learning through repeated redesign.</dd></div>
+                  <div><dt>Progression</dt><dd>From a simple Arduino build, through failure analysis and frame redesign, to an autonomy-ready drone with onboard compute and depth sensing.</dd></div>
+                  <div><dt>Outcome</dt><dd>Stable SKYBOT 2 flight, and a continuing move toward payload-capable, autonomy-oriented aerial systems with SKYBOT 3.</dd></div>
+                </dl>
                   <h4>Where it started</h4>
                   <p>
                     My journey with aerial vehicles began with a DJI Tello. It
@@ -845,26 +762,32 @@
             <!-- BTP -->
             <article class="project reveal" id="project-btp">
               <div class="project-media">
-                <video src="assets/btp/Morphing_assembly_video.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Morphing quadrotor hardware assembly video"></video>
+                <video src="assets/btp/Morphing_assembly_video.mp4" poster="assets/btp/morphing-assembly-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Morphing quadrotor hardware assembly video"></video>
               </div>
               <div class="project-body">
                 <p class="meta">Current BTP · IIT Kharagpur · Prof. Aghna Mukherjee &amp; Prof. Prabhat Kumar Mishra</p>
                 <h3>Adaptive Morphology for Quadrotor</h3>
-                <dl class="facts">
-                  <div><dt>Context</dt><dd>A quadrotor whose arm geometry can change during operation instead of staying fixed for the whole mission.</dd></div>
-                  <div><dt>My work</dt><dd>Shaped the concept, built the simulation models, adapted the mixer and control logic, and pushed the work toward a physical prototype.</dd></div>
-                  <div><dt>Status</dt><dd>Stable simulated behaviour across multiple configurations under PID control, and hardware assembly under way.</dd></div>
-                </dl>
+                <p class="summary">A quadrotor whose arms reconfigure during operation. I took it from CAD and Gazebo models to stable PID flight in simulation, and I am now assembling the hardware.</p>
                 <ul class="tags" aria-label="Technologies">
                   <li>CAD</li><li>SDF / URDF</li><li>Gazebo</li><li>PX4 SITL</li><li>PID control</li><li>Control allocation</li><li>3D printing</li>
                 </ul>
               </div>
+              <ul class="strip" aria-label="Photos and videos">
+                <li><button class="thumb" type="button" data-img="assets/btp/morphing_drone_v1.jpeg" data-caption="First 3D-printed assembly of the morphing drone"><img src="assets/btp/morphing_drone_v1.jpeg" width="902" height="1600" loading="lazy" decoding="async" alt="First 3D-printed assembly of the morphing drone" /><span class="thumb-cap">First 3D print</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/btp/hardware-assembly-01.jpeg" data-caption="Hardware assembly in progress"><img src="assets/btp/hardware-assembly-01.jpeg" width="960" height="1280" loading="lazy" decoding="async" alt="Hardware assembly in progress" /><span class="thumb-cap">Assembly</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/btp/fig-035.jpg" data-caption="Initial hardware prototype"><img src="assets/btp/fig-035.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Initial hardware prototype" /><span class="thumb-cap">Prototype</span></button></li>
+                <li><button class="thumb thumb--video" type="button" data-yt="kGjDdAQ249g" data-caption="Morphing quadrotor hardware demo"><img src="https://i.ytimg.com/vi/kGjDdAQ249g/mqdefault.jpg" width="320" height="180" loading="lazy" decoding="async" alt="" /><span class="thumb-play" aria-hidden="true"></span><span class="thumb-cap">Hardware demo</span><span class="sr-only">Play video: Morphing quadrotor hardware demo</span></button></li>
+              </ul>
               <details class="more">
                 <summary>
-                  <span>Read the full BTP technical details</span>
-                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
                 </summary>
                 <div class="more-body">
+                  <dl class="facts facts--compact">
+                  <div><dt>Context</dt><dd>A quadrotor whose arm geometry can change during operation instead of staying fixed for the whole mission.</dd></div>
+                  <div><dt>My work</dt><dd>Shaped the concept, built the simulation models, adapted the mixer and control logic, and pushed the work toward a physical prototype.</dd></div>
+                  <div><dt>Status</dt><dd>Stable simulated behaviour across multiple configurations under PID control, and hardware assembly under way.</dd></div>
+                </dl>
                   <h4>Problem framing</h4>
                   <p>
                     The central question is how to keep a quadrotor controllable
@@ -979,21 +902,26 @@
               <div class="project-body">
                 <p class="meta">Hardware Modeling Competition 2024–25 · IIT Kharagpur</p>
                 <h3>Autonomous Ground Rover for Search and Rescue</h3>
-                <dl class="facts">
-                  <div><dt>Problem</dt><dd>Entering earthquake-hit or mine-collapse zones is dangerous for responders, so the rover maps autonomously while checking for signs of trapped survivors.</dd></div>
-                  <div><dt>My role</dt><dd>Solely handled the software architecture, mapping stack, field-testing workflow, and integration of RealSense, Jetson, Pixhawk, motor drivers and supporting electronics.</dd></div>
-                  <div><dt>Outcome</dt><dd>SLAM combined with mmWave human-presence sensing, validated in outdoor and night-time field tests.</dd></div>
-                </dl>
+                <p class="summary">A search-and-rescue rover that maps disaster zones with SLAM and senses trapped survivors with mmWave. I built its whole software stack.</p>
                 <ul class="tags" aria-label="Technologies">
                   <li>ROS 2 Humble</li><li>RTAB-Map</li><li>RealSense D435i</li><li>Jetson Orin Nano</li><li>MAVLink</li><li>Modbus</li><li>mmWave</li>
                 </ul>
               </div>
+              <ul class="strip" aria-label="Photos and videos">
+                <li><button class="thumb thumb--contain" type="button" data-img="assets/rover/cad-vs-actual.png" data-caption="CAD model and the built rover side by side"><img src="assets/rover/cad-vs-actual.png" width="975" height="415" loading="lazy" decoding="async" alt="CAD model and the built rover side by side" /><span class="thumb-cap">CAD vs. built</span></button></li>
+                <li><button class="thumb thumb--video" type="button" data-drive="11K5zJofjfBAqlIUB6yNyJcpPAS2XPW4B" data-caption="Night-time rover field test"><img src="https://drive.google.com/thumbnail?id=11K5zJofjfBAqlIUB6yNyJcpPAS2XPW4B&amp;sz=w640" width="640" height="360" loading="lazy" decoding="async" alt="" /><span class="thumb-play" aria-hidden="true"></span><span class="thumb-cap">Night field test</span><span class="sr-only">Play video: Night-time rover field test</span></button></li>
+                <li><button class="thumb thumb--video" type="button" data-drive="1kfWTSYr-ZGZY7eK5uwNnAE-w5lnl8guA" data-caption="Outdoor SLAM and monitoring test"><img src="https://drive.google.com/thumbnail?id=1kfWTSYr-ZGZY7eK5uwNnAE-w5lnl8guA&amp;sz=w640" width="640" height="360" loading="lazy" decoding="async" alt="" /><span class="thumb-play" aria-hidden="true"></span><span class="thumb-cap">Outdoor SLAM test</span><span class="sr-only">Play video: Outdoor SLAM and monitoring test</span></button></li>
+              </ul>
               <details class="more">
                 <summary>
-                  <span>Read the full rover story</span>
-                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
                 </summary>
                 <div class="more-body">
+                  <dl class="facts facts--compact">
+                  <div><dt>Problem</dt><dd>Entering earthquake-hit or mine-collapse zones is dangerous for responders, so the rover maps autonomously while checking for signs of trapped survivors.</dd></div>
+                  <div><dt>My role</dt><dd>Solely handled the software architecture, mapping stack, field-testing workflow, and integration of RealSense, Jetson, Pixhawk, motor drivers and supporting electronics.</dd></div>
+                  <div><dt>Outcome</dt><dd>SLAM combined with mmWave human-presence sensing, validated in outdoor and night-time field tests.</dd></div>
+                </dl>
                   <h4>Problem and motivation</h4>
                   <p>
                     The rover targets disaster scenarios where sending a person
@@ -1073,21 +1001,27 @@
               <div class="project-body">
                 <p class="meta">Internship · IISc Bengaluru · Prof. Shishir N. Y. · Dec 2025</p>
                 <h3>Swarm-SLAM Multi-Robot Simulation</h3>
-                <dl class="facts">
-                  <div><dt>Context</dt><dd>Making a collaborative, decentralized Swarm-SLAM pipeline actually run in multi-robot simulation.</dd></div>
-                  <div><dt>My work</dt><dd>Beyond workspace setup: integration debugging, multi-robot launch design, namespacing, visualization fixes, and isolating the remaining backend blocker.</dd></div>
-                  <div><dt>Outcome</dt><dd>Demonstrated real-time inter-robot loop closure in simulation, and pinned down the open issue with robot 1 keyframe optimisation.</dd></div>
-                </dl>
+                <p class="summary">At IISc Bengaluru I got a decentralized Swarm-SLAM pipeline running on two simulated robots and demonstrated real-time inter-robot loop closure.</p>
                 <ul class="tags" aria-label="Technologies">
                   <li>ROS 2</li><li>Swarm-SLAM</li><li>Gazebo</li><li>Nav2 SAM Bot</li><li>Pose graphs</li><li>Loop closure</li>
                 </ul>
               </div>
+              <ul class="strip" aria-label="Photos and videos">
+                <li><button class="thumb thumb--video" type="button" data-drive="1vKZIlhg4KHLi9yAi_QFH1MQ8CYMqj4Du" data-caption="Inter-robot loop closure demo"><img src="https://drive.google.com/thumbnail?id=1vKZIlhg4KHLi9yAi_QFH1MQ8CYMqj4Du&amp;sz=w640" width="640" height="360" loading="lazy" decoding="async" alt="" /><span class="thumb-play" aria-hidden="true"></span><span class="thumb-cap">Loop-closure demo</span><span class="sr-only">Play video: Inter-robot loop closure demo</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/swarm/fig-002.jpg" data-caption="Two-robot Gazebo environment"><img src="assets/swarm/fig-002.jpg" width="988" height="695" loading="lazy" decoding="async" alt="Two-robot Gazebo environment" /><span class="thumb-cap">Two-robot world</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/swarm/fig-000.jpg" data-caption="Point-cloud and mapping output"><img src="assets/swarm/fig-000.jpg" width="1789" height="998" loading="lazy" decoding="async" alt="Point-cloud and mapping output" /><span class="thumb-cap">Point-cloud map</span></button></li>
+                <li><button class="thumb" type="button" data-img="assets/swarm/fig-001.jpg" data-caption="Simulation and visualization workspace"><img src="assets/swarm/fig-001.jpg" width="1751" height="889" loading="lazy" decoding="async" alt="Simulation and visualization workspace" /><span class="thumb-cap">Workspace</span></button></li>
+              </ul>
               <details class="more">
                 <summary>
-                  <span>Read the full internship details</span>
-                  <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
                 </summary>
                 <div class="more-body">
+                  <dl class="facts facts--compact">
+                  <div><dt>Context</dt><dd>Making a collaborative, decentralized Swarm-SLAM pipeline actually run in multi-robot simulation.</dd></div>
+                  <div><dt>My work</dt><dd>Beyond workspace setup: integration debugging, multi-robot launch design, namespacing, visualization fixes, and isolating the remaining backend blocker.</dd></div>
+                  <div><dt>Outcome</dt><dd>Demonstrated real-time inter-robot loop closure in simulation, and pinned down the open issue with robot 1 keyframe optimisation.</dd></div>
+                </dl>
                   <h4>Implementation goal</h4>
                   <p>
                     The first target was to validate Swarm-SLAM in simulation
@@ -1302,12 +1236,12 @@ ros2 launch cslam_experiments cslam_lidar.launch.py namespace:=/r1 robot_id:=1 m
       </div>
     </footer>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-      <button class="lb-close icon-btn" type="button" aria-label="Close image viewer">
+    <dialog class="lightbox" id="lightbox" aria-label="Media viewer">
+      <button class="lb-close icon-btn" type="button" aria-label="Close viewer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
-      <img alt="" />
-      <p></p>
+      <div class="lb-stage"></div>
+      <p class="lb-cap"></p>
     </dialog>
   </body>
 </html>

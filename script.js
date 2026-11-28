@@ -253,25 +253,95 @@
     });
   });
 
-  /* ---------- image lightbox ---------- */
+  /* ---------- media viewer (photos, plots and videos) ---------- */
   const lightbox = document.getElementById("lightbox");
   if (lightbox && typeof lightbox.showModal === "function") {
-    const lbImg = lightbox.querySelector("img");
-    const lbText = lightbox.querySelector("p");
+    const stage = lightbox.querySelector(".lb-stage");
+    const caption = lightbox.querySelector(".lb-cap");
+    let opener = null;
+
+    const showImage = (src, alt) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt || "";
+      stage.replaceChildren(img);
+    };
+    const showVideo = (src, title) => {
+      const box = document.createElement("div");
+      box.className = "lb-video";
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = title || "Video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      box.appendChild(iframe);
+      stage.replaceChildren(box);
+    };
+    const open = (text, trigger) => {
+      caption.textContent = text;
+      opener = trigger;
+      lightbox.showModal();
+    };
+
     document.addEventListener("click", (e) => {
+      const thumb = e.target.closest(".thumb");
+      if (thumb) {
+        const text = thumb.dataset.caption || "";
+        if (thumb.dataset.yt) {
+          showVideo(`https://www.youtube-nocookie.com/embed/${thumb.dataset.yt}?autoplay=1&rel=0`, text);
+        } else if (thumb.dataset.drive) {
+          showVideo(`https://drive.google.com/file/d/${thumb.dataset.drive}/preview`, text);
+        } else {
+          showImage(thumb.dataset.img, text);
+        }
+        open(text, thumb);
+        return;
+      }
       const img = e.target.closest(".fig .fig-media img");
       if (!img) return;
-      lbImg.src = img.currentSrc || img.src;
-      lbImg.alt = img.alt;
-      const caption = img.closest("figure").querySelector("figcaption");
-      lbText.textContent = caption ? caption.textContent.replace(/\s+/g, " ").trim() : img.alt;
-      lightbox.showModal();
+      showImage(img.currentSrc || img.src, img.alt);
+      const figcap = img.closest("figure").querySelector("figcaption");
+      open(figcap ? figcap.textContent.replace(/\s+/g, " ").trim() : img.alt, null);
     });
+    // Empty the stage first so a playing video stops the moment the viewer closes.
+    const closeViewer = () => {
+      stage.replaceChildren();
+      lightbox.close();
+    };
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target.closest(".lb-close")) lightbox.close();
+      if (e.target === lightbox || e.target.closest(".lb-close")) closeViewer();
     });
-    lightbox.addEventListener("close", () => lbImg.removeAttribute("src"));
+    lightbox.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeViewer();
+    });
+    lightbox.addEventListener("close", () => {
+      // The close event is queued; if another item was opened meanwhile,
+      // leave the new content alone.
+      if (lightbox.open) return;
+      stage.replaceChildren(); // stops any playing video
+      if (opener) opener.focus();
+      opener = null;
+    });
   }
+
+  /* ---------- "Hide details" button at the end of each panel ---------- */
+  document.querySelectorAll("details.more").forEach((d) => {
+    const body = d.querySelector(".more-body");
+    const summary = d.querySelector("summary");
+    if (!body || !summary) return;
+    const hide = document.createElement("button");
+    hide.type = "button";
+    hide.className = "more-hide";
+    hide.innerHTML = 'Hide details <span aria-hidden="true">&uarr;</span>';
+    hide.addEventListener("click", () => {
+      d.open = false;
+      summary.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      summary.focus({ preventScroll: true });
+    });
+    body.appendChild(hide);
+  });
 
   /* ---------- maths ---------- */
   if (typeof window.renderMathInElement === "function") {

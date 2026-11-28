@@ -253,7 +253,7 @@
     });
   });
 
-  /* ---------- media viewer (photos, plots and videos) ---------- */
+  /* ---------- image viewer for photos and plots ---------- */
   const lightbox = document.getElementById("lightbox");
   if (lightbox && typeof lightbox.showModal === "function") {
     const stage = lightbox.querySelector(".lb-stage");
@@ -266,18 +266,6 @@
       img.alt = alt || "";
       stage.replaceChildren(img);
     };
-    const showVideo = (src, title) => {
-      const box = document.createElement("div");
-      box.className = "lb-video";
-      const iframe = document.createElement("iframe");
-      iframe.src = src;
-      iframe.title = title || "Video";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      box.appendChild(iframe);
-      stage.replaceChildren(box);
-    };
     const open = (text, trigger) => {
       caption.textContent = text;
       opener = trigger;
@@ -285,26 +273,12 @@
     };
 
     document.addEventListener("click", (e) => {
-      const thumb = e.target.closest(".thumb");
-      if (thumb) {
-        const text = thumb.dataset.caption || "";
-        if (thumb.dataset.yt) {
-          showVideo(`https://www.youtube-nocookie.com/embed/${thumb.dataset.yt}?autoplay=1&rel=0`, text);
-        } else if (thumb.dataset.drive) {
-          showVideo(`https://drive.google.com/file/d/${thumb.dataset.drive}/preview`, text);
-        } else {
-          showImage(thumb.dataset.img, text);
-        }
-        open(text, thumb);
-        return;
-      }
       const img = e.target.closest(".fig .fig-media img");
       if (!img) return;
       showImage(img.currentSrc || img.src, img.alt);
       const figcap = img.closest("figure").querySelector("figcaption");
       open(figcap ? figcap.textContent.replace(/\s+/g, " ").trim() : img.alt, null);
     });
-    // Empty the stage first so a playing video stops the moment the viewer closes.
     const closeViewer = () => {
       stage.replaceChildren();
       lightbox.close();
@@ -320,7 +294,7 @@
       // The close event is queued; if another item was opened meanwhile,
       // leave the new content alone.
       if (lightbox.open) return;
-      stage.replaceChildren(); // stops any playing video
+      stage.replaceChildren();
       if (opener) opener.focus();
       opener = null;
     });

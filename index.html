@@ -759,9 +759,9 @@
                 <video src="assets/btp/Morphing_assembly_video.mp4" poster="assets/btp/morphing-assembly-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Morphing quadrotor hardware assembly video"></video>
               </div>
               <div class="project-body">
-                <p class="meta">Current BTP · IIT Kharagpur · Prof. Aghna Mukherjee &amp; Prof. Prabhat Kumar Mishra</p>
+                <p class="meta">BTP · Completed · IIT Kharagpur · Prof. Aghna Mukherjee &amp; Prof. Prabhat Kumar Mishra</p>
                 <h3>Adaptive Morphology for Quadrotor</h3>
-                <p class="summary">A quadrotor whose arms reconfigure during operation. I took it from CAD and Gazebo models to stable PID flight in simulation, and I am now assembling the hardware.</p>
+                <p class="summary">A quadrotor whose arms reconfigure during operation. I took it from CAD and Gazebo models to stable PID flight in simulation, and built the hardware.</p>
                 <ul class="tags" aria-label="Technologies">
                   <li>CAD</li><li>SDF / URDF</li><li>Gazebo</li><li>PX4 SITL</li><li>PID control</li><li>Control allocation</li><li>3D printing</li>
                 </ul>
@@ -773,8 +773,8 @@
                 <div class="more-body">
                   <dl class="facts facts--compact">
                   <div><dt>Context</dt><dd>A quadrotor whose arm geometry can change during operation instead of staying fixed for the whole mission.</dd></div>
-                  <div><dt>My work</dt><dd>Shaped the concept, built the simulation models, adapted the mixer and control logic, and pushed the work toward a physical prototype.</dd></div>
-                  <div><dt>Status</dt><dd>Stable simulated behaviour across multiple configurations under PID control, and hardware assembly under way.</dd></div>
+                  <div><dt>My work</dt><dd>Shaped the concept, built the simulation models, adapted the mixer and PID control logic, and built the physical prototype.</dd></div>
+                  <div><dt>Outcome</dt><dd>Completed: stable simulated behaviour across multiple configurations under PID control, and a built hardware prototype.</dd></div>
                 </dl>
                   <h4>Problem framing</h4>
                   <p>
@@ -786,13 +786,13 @@
                     architecture have to adapt along with the vehicle.
                   </p>
                   <p>
-                    I study this through a reconfigurable quadrotor that can
+                    I studied this through a reconfigurable quadrotor that can
                     transition across multiple arm layouts, including X, T and
                     O-like configurations, to understand how morphology affects
                     stability, actuation, control authority and mission use.
                   </p>
 
-                  <h4>What I have done</h4>
+                  <h4>What I did</h4>
                   <ul class="ticks">
                     <li>Defined the project as a complete aerial robotics system rather than only a CAD or control exercise.</li>
                     <li>Built the morphology concept through repeated mechanical design iterations and component-level modelling.</li>
@@ -800,7 +800,7 @@
                     <li>Integrated the platform into Gazebo and PX4 SITL workflows to study behaviour under changing arm geometry.</li>
                     <li>Worked on control allocation so total thrust and body torques are still distributed meaningfully as the frame changes.</li>
                     <li>Tested different configurations in simulation and tracked whether stable hover held across transitions.</li>
-                    <li>Moved the work toward hardware with an initial prototype and an electronics-level integration view.</li>
+                    <li>Built the hardware: an initial 3D-printed prototype, the assembled vehicle and its electronics integration.</li>
                   </ul>
 
                   <h4>CAD design</h4>
@@ -858,13 +858,13 @@
 
                   <h4>Hardware prototype</h4>
                   <p>
-                    The project has moved toward physical realisation: the early
-                    3D-printed prototype, newer assembly progress, and the system
-                    integration direction for the platform.
+                    The project ended in a physical build: the early 3D-printed
+                    prototype, the assembled vehicle, and its electronics and
+                    system integration.
                   </p>
                   <div class="fig-grid fig-grid--3">
                     <figure class="fig fig--photo fig--tall"><div class="fig-media"><img src="assets/btp/morphing_drone_v1.jpeg" width="902" height="1600" loading="lazy" decoding="async" alt="First 3D printed assembly for the morphing drone" /></div><figcaption>First 3D-printed assembly.</figcaption></figure>
-                    <figure class="fig fig--photo fig--tall"><div class="fig-media"><img src="assets/btp/hardware-assembly-01.jpeg" width="960" height="1280" loading="lazy" decoding="async" alt="Morphing quadrotor hardware assembly progress" /></div><figcaption>Recent hardware assembly progress.</figcaption></figure>
+                    <figure class="fig fig--photo fig--tall"><div class="fig-media"><img src="assets/btp/hardware-assembly-01.jpeg" width="960" height="1280" loading="lazy" decoding="async" alt="Morphing quadrotor hardware assembly" /></div><figcaption>Hardware assembly.</figcaption></figure>
                     <figure class="fig fig--photo fig--tall"><div class="fig-media"><img src="assets/btp/hardware-assembly-02.jpeg" width="960" height="1280" loading="lazy" decoding="async" alt="Top-down view of the morphing quadrotor hardware assembly" /></div><figcaption>Top-down view of the assembly.</figcaption></figure>
                   </div>
                   <div class="yt" data-yt="kGjDdAQ249g" data-title="Morphing quadrotor hardware demo">
@@ -1125,7 +1125,7 @@ ros2 launch cslam_experiments cslam_lidar.launch.py namespace:=/r1 robot_id:=1 m
           <div class="robots reveal">
             <a class="robot" href="#project-btp">
               <img src="assets/btp/hardware-assembly-02.jpeg" width="960" height="1280" loading="lazy" decoding="async" alt="" />
-              <span class="robot-cap"><span>BTP · in progress</span><b>Adaptive-morphology quadrotor</b></span>
+              <span class="robot-cap"><span>BTP · completed</span><b>Adaptive-morphology quadrotor</b></span>
             </a>
             <a class="robot" href="#project-skybot">
               <img src="assets/robot-000.jpg" width="1080" height="568" loading="lazy" decoding="async" alt="" />

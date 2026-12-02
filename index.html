@@ -210,188 +210,39 @@
           <header class="section-head reveal">
             <p class="eyebrow">02 · Research</p>
             <h2>Controlling a drone that changes shape</h2>
-            <p>Every time a morphing drone moves its arms, its inertia and centre of gravity change. Equations, plots and results are under “See more details”.</p>
+            <p>A morphing drone's inertia and centre of gravity change every time it moves its arms or picks up a load. More under “See more details”.</p>
           </header>
 
           <div class="projects">
             <article class="project reveal" id="mrac">
               <div class="project-media project-media--plot">
-                <img src="assets/mrac/configurations-grid.png" width="1140" height="840" loading="lazy" decoding="async" alt="Top views of the five arm configurations the controller handles: X, H, T, O and an asymmetric pose" />
+                <img src="assets/mrac/payload-drift.png" width="898" height="588" loading="lazy" decoding="async" alt="Sideways drift of the simulated drone when a 50 g payload is attached at 30 s and released at 60 s: about 60 mm each time with the LQR only, about 12 mm and 1 mm with LQR plus MRAC" />
               </div>
               <div class="project-body">
                 <p class="meta meta--warm">AIAA SciTech Forum 2027 · Accepted · Presenting author</p>
-                <h3>Model reference adaptive control for a morphing drone</h3>
-                <p class="summary">The controller is designed for the X shape only and learns every other arm configuration online, so the drone keeps flying like the X while it morphs.</p>
-                <p class="byline"><b>Ujjawal Prasad</b>, Maitreyee Chakraborty, Krushnashish Pradhan, Prabhat Mishra, Aghna Mukherjee<br />Session AS-03 · Orlando, Florida · 11 January 2027</p>
+                <h3>Model reference adaptive control for a morphing quadrotor</h3>
+                <p class="summary">When a shape-changing drone picks up an unknown, off-centre load, it tips and drifts. Our adaptive controller learns where the load sits within about half a second and cancels its pull.</p>
+                <p class="byline"><b>Ujjawal Prasad</b>, Maitreyee Chakraborty, Krushnashish Pradhan, Aghna Mukherjee, Prabhat Kumar Mishra<br />Session AS-03 · Orlando, Florida · 11 January 2027</p>
                 <ul class="tags" aria-label="Technologies">
-                  <li>MRAC</li><li>Lyapunov stability</li><li>ROS 2</li><li>Gazebo Sim</li><li>Python</li>
+                  <li>MRAC</li><li>LQR</li><li>Lyapunov stability</li><li>ROS 2</li><li>Gazebo Sim</li>
                 </ul>
               </div>
               <div class="stats">
-                <div class="stat"><strong>−43%</strong><span>tracking error vs. no adaptation</span></div>
-                <div class="stat"><strong>−28%</strong><span>more, after three morph cycles</span></div>
-                <div class="stat"><strong>−27%</strong><span>body-rate error in Gazebo, asymmetric pose</span></div>
-                <div class="stat"><strong>50 g</strong><span>off-centre payload absorbed</span></div>
+                <div class="stat"><strong>77–86%</strong><span>less drift when a payload is attached</span></div>
+                <div class="stat"><strong>95–99%</strong><span>less drift when it is released</span></div>
+                <div class="stat"><strong>≈ 0.5 s</strong><span>to learn the payload's offset</span></div>
+                <div class="stat"><strong>15</strong><span>Gazebo flights, 25–200 g, 5 arm shapes</span></div>
               </div>
               <details class="more">
                 <summary>
                   <span class="more-btn"><span class="t-open">See more details</span><span class="t-close">Hide details</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></span>
                 </summary>
                 <div class="more-body">
-                  <h4>The idea</h4>
-                  <p>The body-rate controller is designed for <strong>one shape only</strong>,
-              the symmetric X. Every other arm configuration, including
-              asymmetric ones, is treated as an unknown nonlinear uncertainty
-              that a linearly parameterised adaptive term learns online, so the
-              morphing drone keeps behaving like the X reference model.</p>
-                  <div class="two-col">
-              <div>
-                <h4 class="col-title">What I did</h4>
-                <ul class="ticks">
-                  <li>Implemented the full-dynamics MRAC law as a 250 Hz ROS 2 body-rate controller that only knows the X-configuration inertia \(J_0\).</li>
-                  <li>Chose the X shape, with arm yaw (315°, 135°, 45°, 225°), as the reference model and wrote the regressor in \(\delta\theta = \theta - \theta_X\), so \(\hat W = 0\) means “fly the nominal X controller”.</li>
-                  <li>Showed that the law as written <em>diverges</em> with realistic rotor lag (≈19 ms) and a 4 ms command delay, then found the three additions that make it work.</li>
-                  <li>Built an offline simulator that reproduces the Gazebo loop (1 kHz rigid body with \(J(\theta(t))\), rotor lag, delay, gyro noise) for ablations and sensitivity sweeps.</li>
-                  <li>Checked the Lyapunov argument numerically on an ideal plant, then compared against my J(θ)-scheduled LQR in full Gazebo runs.</li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="col-title">What I found</h4>
-                <ol class="findings">
-                  <li><b>The actuator has to deliver u.</b> An inner loop on the measured rotor torque is required, and a discrete pole analysis shows its gain is bounded by latency.</li>
-                  <li><b>Evaluate the regressor at the reference torque.</b> Using \(u_m\) instead of the solved \(u\) was the largest single improvement (0.085 → 0.060 rad/s).</li>
-                  <li><b>Normalise the update.</b> With a dead zone and projection, the stable learning-gain range widens about 10×.</li>
-                  <li><b>The regressor needs cross terms.</b> Without \(\theta_i\tau_j\) products, one set of weights cannot describe every shape, so the controller forgets after each morph.</li>
-                </ol>
-              </div>
-            </div>
-                  <div class="fig-grid">
-              <figure class="fig fig--plot">
-                <div class="fig-media">
-                  <img src="assets/mrac/ablation.png" width="1690" height="527" loading="lazy" decoding="async"
-                    alt="Bar chart: the bare law diverges; adding the torque loop, regressor at u_m and the normalised update reduce error from 0.098 to 0.0555 rad/s" />
-                </div>
-                <figcaption><b>From diverging to working.</b> Each row adds one modification to the law as originally formulated (“PDF law” in the chart).</figcaption>
-              </figure>
-              <figure class="fig fig--plot">
-                <div class="fig-media">
-                  <img src="assets/mrac/cycles.png" width="1346" height="575" loading="lazy" decoding="async"
-                    alt="Line chart of error per morph cycle: only the cross-term bases improve from cycle 1 to 3" />
-                </div>
-                <figcaption><b>Who remembers?</b> Over three repeated morph cycles, only the cross-term bases keep improving. “pdf” is the regressor from the original formulation.</figcaption>
-              </figure>
-            </div>
-
-            <figure class="fig fig--plot fig-wide">
-              <div class="fig-media">
-                <img src="assets/mrac/timehistory.png" width="1455" height="1161" loading="lazy" decoding="async"
-                  alt="Time history: tracking error with and without adaptation across the morph sequence, roll rate zoom in H, learned uncertainty versus model, weight norm and arm joint angles" />
-              </div>
-              <figcaption>
-                <b>40 s morph scenario (offline).</b> Top: model-following error
-                with and without adaptation (grey bands: arms moving). Middle:
-                in H, the adaptive controller follows the X reference model while
-                the non-adaptive one overshoots, and the learned
-                \(\hat f = \hat W^\top\phi\) tracks the true uncertainty. Bottom:
-                weight norm and arm joint angles.
-              </figcaption>
-            </figure>
-
-                <h4>Signal flow</h4>
-                <div class="flow" aria-label="Control architecture">
-                  <div class="node"><b>PX4-style cascade</b><span>position → velocity → attitude · 50 Hz</span></div>
-                  <div class="link" aria-hidden="true"><small>T, ω<sub>des</sub></small><i>→</i></div>
-                  <div class="node"><b>X reference model</b><span>ẋ<sub>m</sub> = K<sub>m</sub>(ω<sub>des</sub> − x<sub>m</sub>)</span></div>
-                  <div class="link" aria-hidden="true"><small>u<sub>m</sub>, e</small><i>→</i></div>
-                  <div class="node hl"><b>MRAC law + adaptation</b><span>u = u<sub>m</sub> − J<sub>0</sub>(Ke + Ŵᵀφ) · 250 Hz</span></div>
-                  <div class="link" aria-hidden="true"><small>u</small><i>→</i></div>
-                  <div class="node"><b>Torque loop + allocation</b><span>A(θ, c)⁻¹ at measured arms</span></div>
-                  <div class="link" aria-hidden="true"><small>Ω<sub>1..4</sub></small><i>→</i></div>
-                  <div class="node"><b>Gazebo plant</b><span>J(θ), rotor lag, 1 kHz</span></div>
-                </div>
-
-                <h4>The formulation</h4>
-                <p>With body rates \(x = \omega\), torque \(u = \tau\) and arm angles \(\theta\), the rotational dynamics are split into a nominal part built on the X inertia and an uncertainty \(f\):</p>
-                <div class="eq">\[ J(\theta)\dot x + x\times J(\theta)x = u \quad\Longrightarrow\quad \dot x = B_0u + f(x,\theta,u),\qquad B_0 = J_0^{-1},\; J_0 = J(\theta_X) \]</div>
-                <p>A reference model defines how the X drone would respond, and the adaptive law cancels the learned uncertainty:</p>
-                <div class="eq">\[ \dot x_m = B_0u_m,\quad u_m = J_0K_m(\omega_{des}-x_m),\qquad u = u_m - B_0^{-1}\big[Ke + \hat W^\top\phi(x,\delta\theta,u)\big] \]</div>
-                <p>With \(e = x - x_m\), the Lyapunov function \(V = \tfrac12 e^\top e + \tfrac12\operatorname{tr}(\tilde W^\top\Gamma^{-1}\tilde W)\) and the update \(\dot{\hat W} = \Gamma\phi e^\top\) give \(\dot V = -e^\top Ke\) when the approximation is exact. I verified this numerically on an ideal plant: \(V\) never increased for any basis.</p>
-                <figure class="fig fig--plot">
-                  <div class="fig-media">
-                    <img src="assets/mrac/lyapunov.png" width="1371" height="544" loading="lazy" decoding="async"
-                      alt="Ideal plant check: V(t)/V(0) decreases monotonically and tracking error converges for every basis" />
-                  </div>
-                  <figcaption><b>Ideal-plant check.</b> V never increases and the error converges, as the theory predicts. V does not reach zero without persistent excitation.</figcaption>
-                </figure>
-
-                <h4>Three modifications that make it fly</h4>
-                <p>The theory assumes the torque \(u\) acts on the body the instant it is computed. With real rotor lag and command delay, the residual becomes dynamic and correlated with \(e\), and the bare law diverged at t = 17.6 s.</p>
-                <ol class="mods">
-                  <li>
-                    <b>M1 · Inner torque loop.</b> The delivered torque \(\hat u\) is measured from rotor speeds and the command is corrected towards \(u\), shrinking the effective rotor time constant to about 6 ms:
-                    <div class="eq">\[ u_{cmd} = u + K_n(u - \hat u),\qquad \hat u = \big[A(\theta,c)\,\Omega^2\big]_{2:4},\quad K_n = 2 \]</div>
-                    A discrete pole analysis \(z^{d+1} - (1-a)z^d + aK_n = 0\) shows \(K_n = 3\) goes unstable with 8 ms of delay during spin-up, which is why I kept \(K_n = 2\).
-                  </li>
-                  <li>
-                    <b>M2 · Regressor at the reference torque.</b> Evaluating \(\phi_c = a + C\,u_m\) removes the e-dependent drift that solving the implicit equation introduces.
-                  </li>
-                  <li>
-                    <b>M3 · Normalised update with dead zone and projection.</b>
-                    <div class="eq">\[ \hat W_{k+1} = \Pi_{w_{max}}\!\left[\hat W_k + \Delta t\,\gamma\,\frac{\phi_ke_k^\top}{1+\phi_k^\top\phi_k}\right]\quad\text{if } \lVert e_k\rVert > d_0 \]</div>
-                    The guarantee becomes uniform ultimate boundedness rather than asymptotic convergence, which is the honest claim once real actuators are involved.
-                  </li>
-                </ol>
-
-                <h4>Why the regressor needs cross terms</h4>
-                <p>The uncertainty is linear in \(u\) with coefficient \(J^{-1}(\theta) - B_0\). Adding \(\theta\) terms <em>additively</em> can only represent a θ-dependent bias, which \(f\) does not have. A least-squares fit of one constant \(W^*\) across random states, inputs and shapes confirms it: the additive basis fits no better than a θ-free basis (81% residual), while \(\theta_i\tau_j\) products bring it down to 6%.</p>
-                <figure class="fig fig--plot">
-                  <div class="fig-media">
-                    <img src="assets/mrac/basis_fit.png" width="1261" height="545" loading="lazy" decoding="async"
-                      alt="Relative residual of the best constant-weight fit: minimal 0.81, additive 0.81, cross1 0.29, cross2 0.06 for joints within 45 degrees" />
-                  </div>
-                  <figcaption><b>Best constant-W* fit across shapes.</b> Only the cross bases can describe every configuration with one set of weights (“pdf” is the original additive regressor).</figcaption>
-                </figure>
-
-                <h4>Gazebo results</h4>
-                <p>Full stack in Gazebo Sim at 1 kHz: hover at 2 m, then command H, T, O, the asymmetric pose (30°, −60°, 10°, 80°) and back to X. Same schedule for three controllers.</p>
-                <div class="table-wrap">
-                  <table>
-                    <caption class="sr-only">Gazebo per-phase results: body-rate tracking error and hover position error</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Phase</th>
-                        <th scope="col">Rate MRAC</th>
-                        <th scope="col">Rate no-adapt</th>
-                        <th scope="col">Rate LQR J(θ)</th>
-                        <th scope="col">Pos MRAC</th>
-                        <th scope="col">Pos no-adapt</th>
-                        <th scope="col">Pos LQR J(θ)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>T</td><td class="best">0.0032</td><td>0.0035</td><td>0.0140</td><td class="best">2.7</td><td>2.8</td><td>9.9</td></tr>
-                      <tr><td>O</td><td class="best">0.0249</td><td>0.0301</td><td>0.0622</td><td>12.4</td><td>13.9</td><td class="best">7.3</td></tr>
-                      <tr><td>Asym (30, −60, 10, 80)°</td><td class="best">0.0181</td><td>0.0247</td><td>0.0478</td><td class="best">7.3</td><td>11.6</td><td>10.4</td></tr>
-                      <tr><td>X (back)</td><td class="best">0.0076</td><td>0.0086</td><td>0.0268</td><td class="best">4.3</td><td>6.6</td><td>18.0</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="note">RMS body-rate error ‖ω − ω<sub>des</sub>‖ in rad/s; RMS hover position error in mm. In X and H all three controllers sit at the gyro noise floor (≈1.5 mrad/s). The LQR baseline runs at 50 Hz as in experiment 06, so part of the gap to it comes from loop rate rather than the control law. The MRAC vs. no-adaptation comparison is like-for-like.</p>
-                <figure class="fig fig--plot">
-                  <div class="fig-media">
-                    <img src="assets/mrac/gazebo_bars.png" width="1456" height="608" loading="lazy" decoding="async"
-                      alt="Gazebo bar charts of body-rate tracking and hover position error per phase for MRAC, no adaptation and LQR" />
-                  </div>
-                  <figcaption><b>Gazebo, per phase.</b> Adaptation helps most where uncertainty and excitation are largest: O and the asymmetric pose.</figcaption>
-                </figure>
-
-                <h4>Limitations and next steps</h4>
-                <ul class="ticks">
-                  <li>Hover barely excites the adaptation, so the Gazebo runs are mainly a stability and disturbance test. Next: fly a manoeuvring trajectory while morphing.</li>
-                  <li>A decaying yaw oscillation appears in O with all three controllers, including the LQR with known J(θ). It is a plant effect: the arms sit at their ±90° joint limit and their reaction torques act on yaw.</li>
-                  <li>Arm-motion terms (θ̇, θ̈) are not in the regressor yet, and the stability argument with the torque loop as part of the plant is still to be formalised.</li>
-                  <li>A stricter “knows only X” test would also use the X geometry in the allocation.</li>
-                </ul>
+                  <ul class="ticks">
+                    <li><b>The problem.</b> A load hung off-centre moves the drone's centre of gravity, so its own thrust tips it over. The standard LQR controller cannot remove this, so the drone drifts every time it picks up or drops something.</li>
+                    <li><b>The idea.</b> We add an adaptive controller on top of the LQR. It learns the centre-of-gravity offset in flight and cancels it, without knowing the load's mass or where it is attached, and keeps working while the arms change shape.</li>
+                    <li><b>The result.</b> We tested it in simulation with different loads, positions and arm shapes. It found the true offset to within a few micrometres every time. The plot above shows one case: a 50 g load attached at 30 s and released at 60 s.</li>
+                  </ul>
                 </div>
               </details>
             </article>
@@ -575,9 +426,9 @@
                   </div>
                   <p class="next">
                     <b>Where this led:</b> experiments 05–06 rescheduled the LQR
-                    and allocation on the known J(θ), and experiment 07 dropped
-                    the model entirely and let the controller
-                    <a href="#mrac">learn the morphing online</a>.
+                    and allocation on the known J(θ), then added an adaptive
+                    controller that <a href="#mrac">learns an unknown payload online</a>,
+                    the work in the paper.
                   </p>
                 </div>
               </li>
